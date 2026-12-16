@@ -509,7 +509,8 @@ class System:
         return ic is not None and ic.startswith("CMN")
 
     def has_MPAM(self):
-        return self.get_kernel_config("CONFIG_MPAM") == "y"
+        return (self.get_kernel_config("CONFIG_ARM64_MPAM") == "y" or
+                self.get_kernel_config("CONFIG_MPAM") == "y")
 
     def has_resctrl(self):
         return os.path.exists("/sys/fs/resctrl")
